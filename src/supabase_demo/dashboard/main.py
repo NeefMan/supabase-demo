@@ -3,6 +3,12 @@ import os
 from supabase import create_client, Client
 import pandas as pd
 
+st.set_page_config(
+    page_title="Supabase Demo",
+    page_icon="😁",
+    layout="wide"
+)
+
 url = os.environ.get("SUPABASE_URL")
 key = os.environ.get("SUPABASE_KEY")
 if not url or not key:
@@ -19,4 +25,4 @@ response = (
 
 df = pd.DataFrame(response.data)
 
-st.data_editor(df, num_rows="dynamic")
+st.data_editor(df, num_rows="dynamic", width="content")
